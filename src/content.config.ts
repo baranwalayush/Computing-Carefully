@@ -3,10 +3,10 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 export const categories = [
-  'Technical Deep Dives',
   'Engineering Notes',
+  'Journal',
   'Learning Notes',
-  'Journal'
+  'Technical Deep Dives'
 ] as const;
 
 const blog = defineCollection({
