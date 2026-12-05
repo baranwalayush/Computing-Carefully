@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, slugify } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const categories = [...new Set(posts.map((p) => p.data.category))];
+  return categories.map((category) => ({
+    params: { category: slugify(category) },
+    props: { category, posts: posts.filter((p) => p.data.category === category) },
+  }));
+}
+
+const { category } = Astro.props;
+const { posts } = Astro.props;
+---
+<BaseLayout title={category} description={`Articles in category ${category}.`}>
+  <div class="narrow page-head">
+    <h1>{category}</h1>
+    <p>{posts.length} {posts.length === 1 ? 'article' : 'articles'}. <a href="/blog/">All writing</a></p>
+  </div>
+  <div class="narrow"><PostList posts={posts} showTags /></div>
+</BaseLayout>
