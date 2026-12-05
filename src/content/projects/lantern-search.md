@@ -4,6 +4,7 @@ description: A small full-text search engine for static sites, built around an i
 category: Search
 year: 2025
 featured: false
+draft: true
 order: 5
 tech: [Rust, WebAssembly, TypeScript]
 repo: https://github.com/example/lantern
